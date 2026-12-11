@@ -1,0 +1,28 @@
+name: slither_out
+description: "Slither Out - an offline, ad-free snake escape puzzle."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+# Privacy-first dependency policy: the only runtime package is the
+# first-party (flutter.dev) shared_preferences plugin, used to keep game
+# progress and settings on the device. No ads, analytics, tracking,
+# Firebase, networking or purchase packages.
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/levels/
+    - assets/audio/

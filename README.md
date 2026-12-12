@@ -166,6 +166,20 @@ flutter run                     # picks a booted simulator or connected device
 On a physical iPhone: open `ios/Runner.xcworkspace` in Xcode → *Runner* target
 → *Signing & Capabilities* → choose your Team, then `flutter run --release`.
 
+### Android (optional)
+
+The game also runs on Android (tested on a Samsung Galaxy S10, Android 12).
+`android/app/src/main/kotlin/.../MainActivity.kt` holds the Android twin of the
+audio bridge (SoundPool + MediaPlayer). No permissions are requested.
+
+```bash
+flutter build apk --release --target-platform android-arm64
+flutter install            # or: adb install build/app/outputs/flutter-apk/app-release.apk
+```
+
+Before publishing on Google Play, replace the placeholder application ID
+`com.yourcompany.slither_out` and add your own release signing key.
+
 ## Tests
 
 ```bash

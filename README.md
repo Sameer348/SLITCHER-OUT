@@ -177,8 +177,8 @@ flutter build apk --release --target-platform android-arm64
 flutter install            # or: adb install build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Before publishing on Google Play, replace the placeholder application ID
-`com.yourcompany.slither_out` and add your own release signing key.
+The Android application ID is `com.musadiqzaib.slitherout`. Before publishing
+on Google Play, add your own release signing key.
 
 ## Tests
 
@@ -194,20 +194,26 @@ iPhone 16 Pro Max and iPad Pro 13".
 
 ## Build and upload a release
 
-1. **Bundle ID** – replace the placeholder `com.yourcompany.slitherout`
-   (Xcode → Runner → General, or search `PRODUCT_BUNDLE_IDENTIFIER` in
-   `ios/Runner.xcodeproj/project.pbxproj`). Register the same ID at
-   developer.apple.com.
-2. **Signing** – set your Team in Xcode (*Automatically manage signing*).
-3. **Version** – `version: 1.0.0+1` in `pubspec.yaml` (bump the `+build`
+1. **Bundle ID** – `com.musadiqzaib.slitherout`, team Musadiq Zaib
+   (`Y7383MZ2UP`). The app record must exist in App Store Connect first.
+2. **Version** – `version: 1.0.0+1` in `pubspec.yaml` (bump the `+build`
    number for each upload).
-4. **Build**
+3. **Archive** (unsigned; the team has no registered devices, so signing
+   happens at export):
    ```bash
-   flutter build ipa --release
+   flutter build ios --release --no-codesign
+   cd ios && xcodebuild -workspace Runner.xcworkspace -scheme Runner \
+     -configuration Release -destination "generic/platform=iOS" \
+     -archivePath ../build/ios/SlitherOut.xcarchive archive \
+     CODE_SIGNING_ALLOWED=NO && cd ..
    ```
-   The archive is in `build/ios/archive/`, the IPA in `build/ios/ipa/`.
-5. **Upload** – open the archive in Xcode Organizer → *Distribute App* →
-   *App Store Connect*, or drag the IPA into Apple's Transporter app.
+4. **Sign and upload** to App Store Connect (uses the Xcode-signed-in account):
+   ```bash
+   xcodebuild -exportArchive -archivePath build/ios/SlitherOut.xcarchive \
+     -exportOptionsPlist tool/ExportOptions.plist -exportPath build/ios/export \
+     -allowProvisioningUpdates
+   ```
+5. Or open the archive in Xcode Organizer → *Distribute App* → *App Store Connect*.
 6. In App Store Connect, fill in the listing from
    [`store/APP_STORE_LISTING.md`](store/APP_STORE_LISTING.md), upload the
    screenshots, answer App Privacy with **Data Not Collected**, and submit.

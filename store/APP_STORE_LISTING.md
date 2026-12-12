@@ -8,7 +8,7 @@ Copy these fields into App Store Connect. Character limits are Apple's.
 |---|---|
 | App name (≤30) | `Slither Out: Snake Escape` (25) |
 | Subtitle (≤30) | `Calm offline snake puzzles` (26) |
-| Bundle ID | `com.yourcompany.slitherout` — **replace with your own before upload** |
+| Bundle ID | `com.musadiqzaib.slitherout` (team Musadiq Zaib, `Y7383MZ2UP`) |
 | SKU | `slitherout-ios-001` |
 | Primary language | English (U.S.) |
 | Primary category | Games → Puzzle |
@@ -153,8 +153,8 @@ Progress and settings are stored on the device only. Settings → Privacy explai
 
 ## Release checklist
 
-- [ ] Replace bundle ID `com.yourcompany.slitherout` with your own
-- [ ] Select your Team in Xcode signing
+- [x] Bundle ID `com.musadiqzaib.slitherout`, team Musadiq Zaib (`Y7383MZ2UP`)
+- [ ] Create the app record in App Store Connect with that bundle ID
 - [ ] Enable GitHub Pages (`/docs`) so the privacy/support URLs work
 - [ ] `flutter build ipa --release` and upload via Xcode Organizer or Transporter
 - [ ] Fill in the fields above, upload screenshots, set price Free
